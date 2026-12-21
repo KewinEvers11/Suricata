@@ -1,7 +1,7 @@
 package org.kwn.suricata.web.model.solicitudes.monitores;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Builder;
 
@@ -9,7 +9,7 @@ import lombok.Builder;
 public record SolicitudMonitoreoDto(
         @Schema(description = "Identificador único de la solicitud de monitoreo", example = "018e5a0f-0b2f-7b1e-8000-000000000000", accessMode = Schema.AccessMode.READ_ONLY)
         String id,
-        @NotNull(message = "El nombre del producto no puede ser nulo")
+        @NotBlank(message = "El nombre del producto no puede ser nulo o vacío")
         @Size(min = 1, max = 255, message = "El nombre del producto tiene que tener mínimo (1) carácter y máximo (255) caracteres")
         @Schema(description = "Nombre del producto a monitorear", example = "Nintendo Switch 2")
         String nombreProducto,
